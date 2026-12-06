@@ -1,0 +1,93 @@
+{
+  "_comment": "All tunables live here so the tool can be reused on new extracts without code changes.",
+
+  "columns": {
+    "product": {
+      "name":      ["parent_product_name", "product name", "product", "name", "title"],
+      "variant":   ["child_product_name", "variant", "variant name"],
+      "item_code": ["item_code", "item code", "sku"],
+      "sale_price":["price", "sale price", "selling price", "sp"],
+      "mrp":       ["mrp_price", "mrp", "mrp price"],
+      "stock":     ["stock", "stock quantity", "stock qty", "inventory"],
+      "pack_qty":  ["quantity", "pack qty", "pack size"],
+      "unit":      ["unit", "uom"],
+      "category":  ["sub-category", "subcategory", "category"]
+    },
+    "farmer": {
+      "name":      ["product name", "product", "item", "item name"],
+      "category":  ["product category", "category"],
+      "ordered":   ["ordered quantity", "ordered qty", "ordered qnty"],
+      "delivered": ["delivered qnty", "delivered quantity", "delivered qty"],
+      "unit":      ["unit", "uom"],
+      "cost_price":["cost price", "cp"],
+      "pack_size": ["pack size", "pack"],
+      "sale_price":["sale price", "selling price", "sp"],
+      "mrp":       ["mrp", "mrp price"]
+    },
+    "required": {
+      "product": ["name", "sale_price", "mrp", "stock"],
+      "farmer":  ["name", "delivered", "sale_price", "mrp"]
+    }
+  },
+
+  "matching": {
+    "auto_match_threshold": 0.85,
+    "review_threshold": 0.60,
+    "ambiguity_margin": 0.05,
+    "token_similarity_threshold": 0.80,
+    "min_token_length_for_fuzzy": 4,
+    "farmer_coverage_weight": 0.70,
+    "size_tolerance": 0.05
+  },
+
+  "stock": {
+    "_comment": "packs = add Delivered / Pack Size (the farmer sheet's 'Count of Pack'), because catalogue stock is counted in sellable packs. delivered = add the raw Delivered Qnty.",
+    "mode": "packs"
+  },
+
+  "validation": {
+    "max_price_change_pct": 50
+  },
+
+  "stopwords": [
+    "natural", "naturally", "organic", "fresh", "desi", "grown", "ripen", "ripened",
+    "premium", "pure", "farm", "local", "the", "and", "of", "for", "with", "from",
+    "approx", "pc", "pcs", "piece", "kg", "gm", "g", "ml", "ltr", "pack", "new",
+    "discounted", "weekly", "zero", "residue"
+  ],
+
+  "phrase_synonyms": {
+    "shimla mirch": "capsicum",
+    "bell pepper": "capsicum",
+    "phool gobhi": "cauliflower",
+    "phool gobi": "cauliflower",
+    "patta gobhi": "cabbage",
+    "lady finger": "okra",
+    "ladies finger": "okra",
+    "beet root": "beetroot",
+    "spring onion": "springonion",
+    "green chilli": "greenchilli"
+  },
+
+  "token_synonyms": {
+    "gobhi": "cauliflower",
+    "gobi": "cauliflower",
+    "pudina": "mint",
+    "pudhina": "mint",
+    "dhania": "coriander",
+    "dhaniya": "coriander",
+    "kothamalli": "coriander",
+    "chukandar": "beetroot",
+    "bhindi": "okra",
+    "baingan": "brinjal",
+    "eggplant": "brinjal",
+    "aloo": "potato",
+    "pyaz": "onion",
+    "tamatar": "tomato",
+    "kela": "banana",
+    "lauki": "bottlegourd",
+    "chilly": "chilli",
+    "chili": "chilli",
+    "capsicam": "capsicum"
+  }
+}

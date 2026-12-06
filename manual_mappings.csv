@@ -1,0 +1,4 @@
+# Reviewer decisions, applied on every run before automatic matching.
+# action = MAP (use item_code) or IGNORE (skip this farmer product). Lines starting with # are ignored.
+# Example:  Spinach Bunch,MAP,22004,same as Palak / Spinach - Natural
+farmer_product_name,action,item_code,note
